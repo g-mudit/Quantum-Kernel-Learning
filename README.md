@@ -52,11 +52,11 @@ The current experiments explore the following questions:
 
 ### Fidelity quantum kernel
 
-A data-encoding circuit maps an input \(x\) to a quantum state \(\lvert\phi(x)\rangle\). The fidelity kernel is
+A data-encoding circuit maps an input $$x$$ to a quantum state $$\lvert\phi(x)\rangle$$. The fidelity kernel is
 
-\[
+$$
 K(x,z) = \left|\langle \phi(x)\mid\phi(z)\rangle\right|^2.
-\]
+$$
 
 The resulting Gram matrix is passed to Scikit-learn's `SVC` using `kernel="precomputed"`.
 
@@ -67,17 +67,17 @@ The fraud-detection experiment uses:
 - **4 qubits**
 - **2 circuit layers**
 - Hadamard gates for superposition
-- \(R_Y\) rotations for data encoding
-- Controlled-\(Z\) gates for entanglement
+- $$R_Y$$ rotations for data encoding
+- Controlled-$$Z$$ gates for entanglement
 - PennyLane's `default.qubit` statevector simulator
 
-The statevector contains \(2^4=16\) amplitudes. Four PCA components are mapped to bounded rotation angles using
+The statevector contains $$2^4=16$$ amplitudes. Four PCA components are mapped to bounded rotation angles using
 
-\[
+$$
 \theta_j = \pi\tanh\left(\frac{u_j}{2}\right),
-\]
+$$
 
-where \(u_j\) is a PCA-transformed feature.
+where $$u_j$$ is a PCA-transformed feature.
 
 ### Kernel diagnostics
 
@@ -202,7 +202,7 @@ pip install -r requirements.txt
 
 ### Dataset
 
-Place the credit-card fraud dataset at:
+Download the dataset from [Kaggle: Credit Card Dataset](https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud) Place the credit-card fraud dataset at:
 
 ```text
 data/creditcard.csv
@@ -239,10 +239,8 @@ The third notebook includes a full-validation evaluation with batched kernel com
 A detailed LaTeX report covering the mathematical formulation, methodology, experiments, metrics, discussion, and limitations is available at:
 
 ```text
-results/quantum_kernel_learning_report.tex
+results/QuantumML_Project_Report.pdf
 ```
-
-Compile it with `pdflatex` or upload it to [Overleaf](https://www.overleaf.com/).
 
 ## Future work
 
